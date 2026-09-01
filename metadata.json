@@ -1,0 +1,6 @@
+{
+  "name": "Панель управления DSHA (DeepSeek Harness)",
+  "description": "Пользовательский интерфейс запуска и управления DeepSeek Harness Android (DSHA) на русском языке: статус веб-сервера, терминал, маркет плагинов, настройки окружения и резервное копирование.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
