@@ -19,11 +19,15 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools"
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build web app
         run: |
           npm install --no-audit --no-fund --save-exact @capacitor/core@7.0.0 @capacitor/android@7.0.0 @capacitor/cli@7.0.0
+          # Do not embed the demo API credential in the APK.
+          sed -i -E "s/(apiKey: )[\x27\x22][^\x27\x22]*[\x27\x22]/\\1\x27\x27/" src/data/initialData.ts
           npm run build
       - name: Generate Android project
         run: |
